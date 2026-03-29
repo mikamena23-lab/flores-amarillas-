@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💜</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* 🌅 SKY */
+.sky {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, #89CFF0, #ffd1dc);
+  transition: background 4s ease;
+}
+
+.sky.night {
+  background: linear-gradient(to top, #0a0f2c, #1a1f4d);
+}
+
+/* ☀️ 🌙 SUN / MOON */
+.sun, .moon {
+  position: absolute;
+  top: 60px;
+  right: 80px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  transition: all 3s ease;
+}
+
+.sun {
+  background: radial-gradient(circle, #fff176, #ffcc00);
+  box-shadow: 0 0 60px rgba(255,204,0,0.9);
+}
+
+.moon {
+  background: #eee;
+  box-shadow: 0 0 40px rgba(255,255,255,0.6);
+  opacity: 0;
+}
+
+/* ⭐ STARS */
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 3s;
+}
+
+.night .star {
+  opacity: 1;
+}
+
+/* ☁️ CLOUDS */
+.cloud {
+  position: absolute;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50px;
+  filter: blur(2px);
+}
+
+.cloud1 {
+  width: 140px;
+  height: 60px;
+  top: 80px;
+  left: -200px;
+  animation: cloudMove 30s linear infinite;
+}
+
+.cloud2 {
+  width: 120px;
+  height: 50px;
+  top: 150px;
+  left: -180px;
+  animation: cloudMove 40s linear infinite;
+}
+
+@keyframes cloudMove {
+  from { left: -200px; }
+  to { left: 110%; }
+}
+
+/* 🦋 BUTTERFLY */
+.butterfly {
+  position: absolute;
+  top: 200px;
+  left: -100px;
+  width: 40px;
+  height: 40px;
+  animation: fly 18s linear infinite;
+}
+
+.wing {
+  position: absolute;
+  width: 20px;
+  height: 30px;
+  background: linear-gradient(pink, purple);
+  border-radius: 50%;
+  animation: flap 0.4s infinite alternate;
+}
+
+.wing.right { right: 0; }
+
+@keyframes flap {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(60deg); }
+}
+
+@keyframes fly {
+  0% { left: -100px; top: 200px; }
+  50% { top: 150px; }
+  100% { left: 110%; top: 220px; }
+}
+
+/* 🌸 FLOWERS */
+.flower {
+  position: absolute;
+  bottom: 0;
+  animation: sway 4s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%,100% { transform: rotate(0deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.stem {
+  width: 6px;
+  height: 140px;
+  background: linear-gradient(green, darkgreen);
+  margin: auto;
+}
+
+.petals {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: auto;
+}
+
+.petal {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.pink { background: radial-gradient(circle, #ff9ecb, #ff4da6); }
+.purple { background: radial-gradient(circle, #d580ff, #8000ff); }
+
+.p1 { top: 0; left: 20px; }
+.p2 { top: 20px; left: 0; }
+.p3 { top: 20px; left: 40px; }
+.p4 { top: 40px; left: 20px; }
+
+.center {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, #fff176, orange);
+  border-radius: 50%;
+}
+
+.f1 { left: 20%; }
+.f2 { left: 45%; }
+.f3 { left: 70%; }
+
+/* 💌 MESSAGE */
+.message {
+  position: absolute;
+  bottom: 60px;
+  width: 100%;
+  text-align: center;
+  font-size: 28px;
+  color: #d63384;
+  opacity: 0;
+  transition: opacity 2s;
+}
+
+.show {
+  opacity: 1;
+}
+
+/* NIGHT MESSAGE COLOR */
+.night .message {
+  color: #ff9edb;
+}
+
+/* BUTTON */
+.toggle {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 20px;
+  background: white;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sky" id="sky">
+
+<div class="sun" id="sun"></div>
+<div class="moon" id="moon"></div>
+
+<!-- Stars -->
+<div class="star" style="top:20%; left:30%"></div>
+<div class="star" style="top:25%; left:60%"></div>
+<div class="star" style="top:15%; left:80%"></div>
+
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+
+<div class="butterfly">
+  <div class="wing"></div>
+  <div class="wing right"></div>
+</div>
+
+<!-- Flowers -->
+<div class="flower f1">
+  <div class="petals">
+    <div class="petal pink p1"></div>
+    <div class="petal pink p2"></div>
+    <div class="petal pink p3"></div>
+    <div class="petal pink p4"></div>
+    <div class="center"></div>
+  </div>
+  <div class="stem"></div>
+</div>
+
+<div class="flower f2">
+  <div class="petals">
+    <div class="petal purple p1"></div>
+    <div class="petal purple p2"></div>
+    <div class="petal purple p3"></div>
+    <div class="petal purple p4"></div>
+    <div class="center"></div>
+  </div>
+  <div class="stem"></div>
+</div>
+
+<div class="flower f3">
+  <div class="petals">
+    <div class="petal pink p1"></div>
+    <div class="petal pink p2"></div>
+    <div class="petal pink p3"></div>
+    <div class="petal pink p4"></div>
+    <div class="center"></div>
+  </div>
+  <div class="stem"></div>
+</div>
+
+<div class="message" id="message">
+  💜 You make my life brighter and more beautiful every day 💜
+</div>
+
+<button class="toggle" onclick="toggleDayNight()">🌙 / ☀️</button>
+
+</div>
+
+<script>
+function toggleDayNight() {
+  const sky = document.getElementById("sky");
+  const sun = document.getElementById("sun");
+  const moon = document.getElementById("moon");
+  const message = document.getElementById("message");
+
+  sky.classList.toggle("night");
+
+  if (sky.classList.contains("night")) {
+    sun.style.opacity = "0";
+    moon.style.opacity = "1";
+  } else {
+    sun.style.opacity = "1";
+    moon.style.opacity = "0";
+  }
+
+  message.classList.add("show");
+}
+</script>
+
+</body>
+</html>
